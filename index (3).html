@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Harga dan Prediksi Pendapatan | Alivia Azizah</title>
+<meta name="description" content="Studi kasus Excel: kebocoran harga, dasbor pemantauan diskon, dan prediksi pendapatan Nov-Des 2026.">
+<style>
+:root{--g9:#0b5d34;--g7:#1e8e5a;--g1:#dff3e8;--ink:#191919;--mut:#5b6670;--line:#e1e5ea;--bg:#f3f5f7;--card:#fff;--or:#f47230;--red:#b42318;--redbg:#f8d7da;--amb:#8a5a00;--ambbg:#fff1cc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+a{color:var(--g7)}
+header.hero{background:linear-gradient(135deg,var(--g9),#0e7a46);color:#fff;padding:56px 20px 64px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero .wrap{padding:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;margin:0 6px 8px 0}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:14px 0 12px}
+.hero p{max-width:720px;margin:0 0 22px;color:#e4f5ec;font-size:18px}
+.btns a{display:inline-block;margin:0 10px 10px 0;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn1{background:#fff;color:var(--g9)}
+.btn2{border:1px solid rgba(255,255,255,.55);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 0;position:relative}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.kpi small{color:var(--mut);display:block;font-size:13px}
+.kpi b{font-size:26px;display:block;margin:2px 0}
+.kpi span{font-size:13px;font-weight:600;color:var(--g7)}
+.kpi span.bad{color:var(--red)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:36px;margin-top:38px;align-items:start}
+nav.toc{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px}
+nav.toc b{display:block;margin-bottom:8px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 0;border-left:3px solid transparent;padding-left:10px}
+nav.toc a:hover{border-left-color:var(--g7);color:var(--g9)}
+main section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:22px}
+h2{margin:0 0 14px;font-size:26px;color:var(--g9)}
+h3{margin:26px 0 8px;font-size:19px}
+p{margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:0;font-size:15px}
+.tw{overflow-x:auto;margin:14px 0}
+th{background:var(--g9);color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#fafbfc}
+code{background:#eef1f4;border-radius:4px;padding:1px 6px;font-size:.92em}
+.note{background:var(--g1);border-left:4px solid var(--g7);border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{background:var(--ambbg);border-left:4px solid #e0a100}
+.insight{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.insight b{color:var(--g9)}
+figure{margin:18px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
+.pill{display:inline-block;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700}
+.krit{background:var(--redbg);color:var(--red)}.norm{background:var(--g1);color:var(--g9)}.wasp{background:var(--ambbg);color:var(--amb)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.formula{font-family:ui-monospace,Consolas,monospace;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0;overflow-x:auto}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 20px 50px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}nav.toc a{display:inline-block;margin-right:12px}nav.toc{position:static}.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}main section{padding:22px 18px}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">Microsoft Excel</span><span class="tag">Studi kasus Sucofindo</span><span class="tag">Data fiktif</span><span class="tag">Dasbor 2 halaman</span>
+  <h1>Analisis Harga dan Prediksi Pendapatan</h1>
+  <p>Di mana diskon menggerus margin, bagaimana memantaunya tiap bulan, dan berapa pendapatan yang bisa diharapkan pada November dan Desember 2026. Dikerjakan seluruhnya di Excel.</p>
+  <div class="btns">
+    <a class="btn1" href="https://github.com/aliviaazizah/pricing-analysis-revenue-forecast">Lihat di GitHub</a>
+    <a class="btn2" href="Analisis_Harga_dan_Prediksi_Pendapatan.xlsx">Unduh file Excel</a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><small>Pendapatan 12 bulan terakhir</small><b>Rp 67.148,5 jt</b><span>▲ 16,8% vs 12 bulan sebelumnya</span></div>
+    <div class="kpi"><small>Gross margin</small><b>42,5%</b><span>Rp 28.529,7 juta</span></div>
+    <div class="kpi"><small>Kebocoran harga</small><b>Rp 3.250,5 jt</b><span class="bad">4,6% dari pendapatan potensial</span></div>
+    <div class="kpi"><small>Prediksi Nov–Des 2026</small><b>Rp 13.858 jt</b><span>Rentang 13.136 – 14.580</span></div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc"><b>Daftar isi</b>
+      <a href="#bisnis">1. Pemahaman bisnis</a>
+      <a href="#data">2. Sumber data</a>
+      <a href="#struktur">3. Struktur workbook</a>
+      <a href="#definisi">4. Definisi dan metode</a>
+      <a href="#temuan">5. Temuan utama</a>
+      <a href="#dasbor">6. Dasbor</a>
+      <a href="#rekomendasi">7. Rekomendasi</a>
+      <a href="#batasan">8. Keterbatasan</a>
+    </nav>
+
+    <main>
+      <section id="bisnis">
+        <h2>1. Pemahaman Bisnis</h2>
+        <h3>Tentang Sucofindo dan studi kasus ini</h3>
+        <p><b>PT Superintending Company of Indonesia (Sucofindo)</b> adalah perusahaan BUMN yang bergerak di jasa pemeriksaan (inspeksi), pengujian, sertifikasi, verifikasi, dan konsultasi. Proyek ini berangkat dari brief studi kasus untuk posisi <i>Sales and Price Margin Monitoring Intern</i> di Sucofindo, yang meminta analisis harga dan prediksi penjualan untuk sebuah unit bisnis layanan pengujian, inspeksi, sertifikasi, dan konsultasi.</p>
+        <div class="note warn"><b>Data fiktif.</b> Unit bisnis ("Unit Bisnis X"), lini layanan, dan seluruh angka adalah data studi kasus yang bersifat fiktif. Semuanya <b>bukan</b> data atau kinerja Sucofindo yang sebenarnya, dan proyek ini tidak mewakili Sucofindo.</div>
+        <h3>Latar belakang</h3>
+        <p>Unit bisnis fiktif ini menjual lima lini layanan: Pengujian Lab Batubara, Inspeksi Komoditas Ekspor, Sertifikasi ISO, Verifikasi TKDN, dan Konsultasi ESG. Pendapatan tumbuh, tetapi direksi curiga diskon menggerus keuntungan.</p>
+        <h3>Pertanyaan direksi</h3>
+        <div class="tw"><table><tr><th>#</th><th>Pertanyaan</th><th>Fokus analisis</th></tr>
+        <tr><td>1</td><td>Lini mana yang paling menguntungkan?</td><td><i>Gross margin</i></td></tr>
+        <tr><td>2</td><td>Di mana harga bocor?</td><td>Diskon dan kebocoran harga</td></tr>
+        <tr><td>3</td><td>Berapa pendapatan yang diharapkan pada Nov–Des 2026?</td><td>Prediksi</td></tr></table></div>
+        <p>Kebutuhan keempat muncul saat pengerjaan: direksi ingin <b>memantau</b> diskon tiap bulan, bukan membaca laporan sekali jalan. Itu menjadi Dasbor 1.</p>
+        <div class="note"><b>Catatan data:</b> dataset adalah studi kasus fiktif (24 bulan, Nov 2024 – Okt 2026). Semua angka dalam Rp juta kecuali disebutkan lain.</div>
+      </section>
+
+      <section id="data">
+        <h2>2. Sumber Data</h2>
+        <p>Satu tabel, 120 baris (5 lini × 24 bulan). Tersedia di GitHub sebagai <a href="data/penjualan_mentah.csv"><code>penjualan_mentah.csv</code></a>.</p>
+        <div class="tw"><table><tr><th>Kolom</th><th>Keterangan</th></tr>
+        <tr><td>Bulan, Lini, Model kontrak</td><td>Periode dan lini layanan</td></tr>
+        <tr><td>Jumlah order</td><td>Banyaknya order</td></tr>
+        <tr><td>Tarif list per order</td><td>Harga sebelum diskon</td></tr>
+        <tr><td>Diskon rata-rata</td><td>Diskon yang diberikan (%)</td></tr>
+        <tr><td>Pendapatan</td><td>Pendapatan terealisasi setelah diskon</td></tr>
+        <tr><td>Biaya labor, <i>consumables</i>, subkon</td><td>Biaya langsung</td></tr></table></div>
+        <p><b>12 bulan terakhir</b> = Nov 2025 – Okt 2026. <b>12 bulan sebelumnya</b> = Nov 2024 – Okt 2025. Tanggal awalnya adalah sel input, jadi periode bisa digeser.</p>
+      </section>
+
+      <section id="struktur">
+        <h2>3. Struktur Workbook</h2>
+        <p>Data mentah di urutan pertama, dasbor di urutan terakhir.</p>
+        <div class="tw"><table><tr><th>Sheet</th><th>Fungsi</th></tr>
+        <tr><td>Data</td><td>Data mentah dan kolom hitungan (biaya langsung, GM, potensial, kebocoran, periode)</td></tr>
+        <tr><td>Asumsi</td><td>Asumsi, keterbatasan, dan semua sel input (kuning, huruf biru) termasuk ambang pemantauan</td></tr>
+        <tr><td>Bulanan</td><td>Pendapatan bulanan per lini (<code>SUMIFS</code>)</td></tr>
+        <tr><td>Pivot</td><td>4 <i>pivot table</i> dari sheet Data</td></tr>
+        <tr><td>Analisis</td><td>Margin, kebocoran, dan penguraian perubahan margin</td></tr>
+        <tr><td>Prediksi</td><td>Uji mundur dan prediksi</td></tr>
+        <tr><td>Skenario</td><td>Skenario batas diskon</td></tr>
+        <tr><td>Pantau</td><td>Hitungan di balik Dasbor 1 (mengikuti filternya)</td></tr>
+        <tr><td>Dashboard 1 dan 2</td><td>Pemantauan, serta margin dan prediksi</td></tr></table></div>
+      </section>
+
+      <section id="definisi">
+        <h2>4. Definisi dan Metode</h2>
+        <div class="formula">Biaya langsung = labor + consumables + subkon<br>Gross margin (GM) = pendapatan − biaya langsung<br>Pendapatan potensial = order × tarif list<br>Kebocoran harga = pendapatan potensial − pendapatan terealisasi<br>Diskon efektif = 1 − pendapatan / pendapatan potensial<br>Margin potensial hilang = kebocoran / (GM + kebocoran)</div>
+        <h3>Mengapa kebocoran disandingkan dengan persentase</h3>
+        <p>Kebocoran dalam rupiah menunjukkan besarnya diskon, bukan besarnya kerugian. Sebuah lini bisa punya kebocoran besar karena menjual banyak dengan diskon tetap yang memang direncanakan. Karena itu dipakai dua tampilan tambahan:</p>
+        <p>1. Kebocoran dipecah menjadi bagian <b>tetap</b> (diskon lama) dan bagian <b>tambahan</b> (karena diskon naik).<br>2. Kebocoran dinyatakan sebagai porsi dari margin yang akan didapat lini itu tanpa diskon.</p>
+        <h3>Penguraian perubahan margin</h3>
+        <p>Perubahan GM dibanding 12 bulan sebelumnya dipecah menjadi tiga bagian yang berjumlah tepat sama dengan perubahannya (kolom cek bernilai 0):</p>
+        <div class="formula">Volume = (order sekarang − order sebelumnya) × (harga bersih/order sebelumnya − biaya/order sebelumnya)<br>Harga bersih = order sekarang × (harga bersih/order sekarang − harga bersih/order sebelumnya)<br>Biaya per order = −order sekarang × (biaya/order sekarang − biaya/order sebelumnya)</div>
+        <h3>Prediksi</h3>
+        <p>Dua cara dari brief kasus diuji dengan uji mundur satu bulan ke depan pada Jul–Okt 2026:</p>
+        <p><b>Rata-rata bergerak 3 bulan:</b> rata-rata 3 bulan terakhir.<br><b>Musiman naif × pertumbuhan:</b> bulan yang sama tahun lalu × (3 bulan terakhir / 3 bulan yang sama tahun lalu).</p>
+        <p>Cara dengan galat uji (MAPE) lebih kecil dipilih per lini. Jika sama, dipilih yang lebih sederhana. Rentang = total ± galat uji cara yang dipakai. Model sejenis ARIMA tidak dipakai karena 24 bulan terlalu pendek untuk diandalkan.</p>
+      </section>
+
+      <section id="temuan">
+        <h2>5. Temuan Utama</h2>
+
+        <h3>Temuan 1: Konsultasi dan TKDN paling menguntungkan, tetapi hanya satu lini yang margin-nya turun</h3>
+        <div class="tw"><table><tr><th>Lini</th><th>GM %</th><th>Perubahan (poin)</th></tr>
+        <tr><td>Konsultasi ESG</td><td>52,2%</td><td>+0,1</td></tr>
+        <tr><td>Verifikasi TKDN</td><td>49,2%</td><td>+0,2</td></tr>
+        <tr><td>Sertifikasi ISO</td><td>42,0%</td><td>+4,8</td></tr>
+        <tr><td>Inspeksi Komoditas Ekspor</td><td>36,7%</td><td>−0,1</td></tr>
+        <tr><td>Pengujian Lab Batubara</td><td>28,5%</td><td>−4,4</td></tr></table></div>
+        <div class="insight"><b>Insight:</b> TKDN menghasilkan <i>gross margin</i> terbesar dalam rupiah (Rp 8.249 juta). Lab Batubara adalah satu-satunya lini yang margin-nya turun.</div>
+
+        <h3>Temuan 2: Kebocoran terkonsentrasi di Lab Batubara dan makin parah</h3>
+        <div class="tw"><table><tr><th>Lini</th><th>Kebocoran</th><th>Margin potensial hilang</th><th>Catatan</th></tr>
+        <tr><td>Lab Batubara</td><td>1.306,5</td><td>28,6%</td><td>Diskon naik</td></tr>
+        <tr><td>ISO</td><td>1.229,1</td><td>17,1%</td><td>Diskon tetap 8%</td></tr>
+        <tr><td>Inspeksi Ekspor</td><td>372,6</td><td>7,8%</td><td>Tetap 3%</td></tr>
+        <tr><td>TKDN</td><td>342,3</td><td>4,0%</td><td>Tetap 2%</td></tr>
+        <tr><td>ESG</td><td>0</td><td>0%</td><td>Tanpa diskon</td></tr></table></div>
+        <figure><a href="images/d2_kebocoran.png" target="_blank"><img src="images/d2_kebocoran.png" alt="Dasbor 2: kebocoran harga per lini, tetap dan tambahan"></a>
+        <figcaption>Dasbor 2. Kiri: kebocoran dipecah menjadi diskon lama (abu-abu) dan tambahan karena diskon naik (oranye). Kanan: porsi margin potensial yang hilang.</figcaption></figure>
+        <div class="insight"><b>Insight:</b> Diskon rata-rata Lab Batubara naik dari 5,0% menjadi 10,2% dan mencapai <b>14,6% pada Oktober 2026</b>. Kebocoran tambahan sebesar Rp 669 juta seluruhnya dari lini ini. ISO bocor hampir sebesar itu dalam rupiah, tetapi diskonnya kebijakan yang stabil, jadi bukan masalah baru. Kebocoran terbesar belum tentu paling merugikan.</div>
+
+        <h3>Temuan 3: Margin Lab Batubara turun karena harga, bukan permintaan</h3>
+        <p>Perubahan <i>gross margin</i> Lab Batubara <b>−Rp 599,2 juta</b> = volume <b>+122,6</b> + harga bersih <b>−668,9</b> + biaya per order <b>−52,9</b>.</p>
+        <figure><a href="images/d2_margin_prediksi.png" target="_blank"><img src="images/d2_margin_prediksi.png" alt="Penguraian perubahan margin, margin per lini, prediksi, dan skenario"></a>
+        <figcaption>Dasbor 2. Batang ke kanan menaikkan margin dan batang ke kiri menurunkannya. Hijau karena volume, oranye karena harga bersih, abu-abu karena biaya per order.</figcaption></figure>
+        <div class="insight"><b>Insight:</b> Order Lab Batubara tetap tumbuh, jadi permintaan tidak melemah. Diskonlah yang merusak margin. ISO menunjukkan kasus sebaliknya: kenaikan tarif 10% pada Januari 2026 menambah Rp 1.379,5 juta pada margin (Rp 1.092,9 juta dari harga) dan order tidak turun. Itu satu kejadian, jadi belum membuktikan reaksi pelanggan terhadap harga secara umum.</div>
+
+        <h3>Temuan 4: Prediksi Nov–Des 2026 sebesar Rp 13.858 juta</h3>
+        <p>Rentang Rp 13.136 juta – 14.580 juta. TKDN dan ESG berpola musiman (galat uji TKDN 6,5% dengan cara musiman dibanding 21,1% dengan rata-rata bergerak). Tiga lini lain cukup datar sehingga rata-rata bergerak dipakai.</p>
+        <figure><a href="images/d2_tabel_rekomendasi.png" target="_blank"><img src="images/d2_tabel_rekomendasi.png" alt="Tabel prediksi per lini dengan galat uji dan alasan"></a>
+        <figcaption>Dasbor 2. Cara prediksi bisa dipilih (Otomatis, Rata-rata 3 bulan, atau Musiman). Galat yang lebih kecil diberi warna hijau.</figcaption></figure>
+
+        <h3>Temuan 5: Membatasi diskon Lab Batubara memulihkan margin</h3>
+        <div class="tw"><table><tr><th>Batas diskon</th><th>Tambahan margin per kuartal</th></tr>
+        <tr><td>12%</td><td>Rp 58,5 juta</td></tr><tr><td><b>10% (usulan)</b></td><td><b>Rp 123,6 juta</b></td></tr><tr><td>8%</td><td>Rp 188,6 juta</td></tr></table></div>
+        <p>Dihitung pada laju kuartal terakhir (Agu–Okt 2026). Jika dirata-rata selama 12 bulan penuh, batas 10% bernilai Rp 41,9 juta per kuartal karena diskon baru melewati 10% sekitar Mei. Skenario mengasumsikan order dan biaya tetap.</p>
+      </section>
+
+      <section id="dasbor">
+        <h2>6. Dasbor</h2>
+        <p>Dua halaman, keduanya di Excel. Halaman 1 menjawab <i>apakah ada yang salah sekarang?</i> Halaman 2 menjawab <i>mengapa, seberapa besar, dan apa selanjutnya?</i></p>
+        <h3>Dasbor 1: Pemantauan</h3>
+        <figure><a href="images/d1_atas.png" target="_blank"><img src="images/d1_atas.png" alt="Dasbor 1 bagian atas: filter, kartu KPI, tren, tabel status, peringatan"></a></figure>
+        <figure><a href="images/d1_bawah.png" target="_blank"><img src="images/d1_bawah.png" alt="Dasbor 1 bagian bawah: diskon efektif per bulan dan GM%"></a></figure>
+        <p><b>Filter</b> Lini (semua lini atau satu lini) dan Metrik (pendapatan, <i>gross margin</i>, GM %, diskon efektif, kebocoran, order). Grafik tren hanya menampilkan dua garis, 2026 dan 2025. Kartu KPI mengikuti filter.</p>
+        <p><b>Tabel status</b> membandingkan 3 bulan terakhir dengan 12 bulan sebelumnya untuk semua lini:</p>
+        <p><span class="pill krit">Kritis</span> diskon di atas 10% atau GM turun lebih dari 3 poin<br><span class="pill wasp">Waspada</span> diskon naik lebih dari 1 poin atau GM turun lebih dari 1 poin<br><span class="pill norm">Normal</span> selain itu</p>
+        <p>Ambangnya adalah sel input di sheet Asumsi, dan teks peringatan ditulis oleh rumus sehingga berubah saat data berubah. Saat ini hanya Lab Batubara yang <span class="pill krit">Kritis</span> (diskon 13,8%, GM turun 6,3 poin). Empat lini lain <span class="pill norm">Normal</span>.</p>
+
+        <h3>Dasbor 2: Margin, kebocoran, dan prediksi</h3>
+        <p>Berisi kebocoran tetap vs tambahan, penguraian perubahan margin, GM % per lini, prediksi dengan pilihan cara, dan skenario batas diskon untuk lini mana pun (gambar ada di bagian Temuan di atas).</p>
+
+        <h3>Pilihan grafik</h3>
+        <div class="cols">
+          <div class="insight"><b>Tanpa donat.</b> Membandingkan lima irisan itu sulit, dan kebocoran ESG yang nol tidak akan terlihat. Dipakai batang horizontal terurut.</div>
+          <div class="insight"><b>Tanpa sumbu ganda.</b> Setiap grafik memuat satu ukuran, dan warna tiap lini konsisten di semua grafik.</div>
+        </div>
+      </section>
+
+      <section id="rekomendasi">
+        <h2>7. Rekomendasi</h2>
+        <p><b>1. Batasi diskon Lab Batubara maksimal 10%.</b> Lini ini sumber seluruh kebocoran tambahan dan diskonnya sudah di atas batas. Bernilai sekitar Rp 124 juta margin per kuartal.</p>
+        <p><b>2. Pertahankan kenaikan tarif ISO</b> dan ukur respons pelanggan sebelum menaikkannya lagi.</p>
+        <p><b>3. Siapkan kapasitas TKDN untuk awal 2027.</b> Pendapatan turun di Januari lalu naik terus.</p>
+        <p><b>4. Tinjau diskon tiap bulan</b> lewat Dasbor 1. Lini yang berubah menjadi Waspada perlu diperiksa sebelum menjadi Kritis.</p>
+      </section>
+
+      <section id="batasan">
+        <h2>8. Keterbatasan</h2>
+        <div class="note warn">
+        • Data fiktif dan hanya 24 bulan per lini, jadi model rumit tidak dipakai.<br>
+        • Uji mundur hanya 4 bulan per lini, jadi pemilihan cara prediksi masih kasar.<br>
+        • Kenaikan tarif ISO hanya satu kejadian. Ini menunjukkan hubungan, bukan elastisitas harga.<br>
+        • Inspeksi Komoditas Ekspor punya lonjakan order satu kali pada Maret 2026 (265 order, biasanya sekitar 115).<br>
+        • Hasil skenario mengasumsikan order dan biaya tidak berubah saat diskon dibatasi. Pada kenyataannya batas diskon bisa ikut mengubah jumlah order.<br>
+        • <i>Pivot table</i> dibuat di luar Excel. Jika Excel menawarkan perbaikan saat membuka file, setujui lalu <i>refresh</i> pivot-nya.</div>
+        <p>Dibuat oleh <b>Alivia Azizah</b>. <a href="https://github.com/aliviaazizah/pricing-analysis-revenue-forecast">Kode dan data di GitHub</a>.</p>
+      </section>
+    </main>
+  </div>
+</div>
+<footer>Studi kasus Sucofindo dengan data fiktif · bukan data Sucofindo yang sebenarnya · Excel · Alivia Azizah</footer>
+</body>
+</html>
